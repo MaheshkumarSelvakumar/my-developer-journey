@@ -1,3 +1,7 @@
 # Weak Areas
 
-Nothing tracked yet. This file will list topics I need to revise.
+| Topic | What went wrong | Status |
+|---|---|---|
+| HTTP status families | Treated 404 as a server fault; 4xx vs 5xx | Revise on Day 7 |
+| Response vs HTML | HTML is only the body of a response | Revise on Day 7 |
+| Browser caching (304) | Disable-cache test did not give 200; unresolved | Open |
