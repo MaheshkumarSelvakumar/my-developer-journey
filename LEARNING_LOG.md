@@ -12,3 +12,7 @@
 - We learnt HTML basics, it's tags and elements. 
 - Made a few mistakes but rectified and learnt from it. 
 - Also used validator to check debugging and understanding how HTML works. 
+
+- We learnt about Links, Images, links. 
+- In Lists we learnt - Ordered and unordered list. 
+- We created multiple pages and linked them using anchor tag. 
