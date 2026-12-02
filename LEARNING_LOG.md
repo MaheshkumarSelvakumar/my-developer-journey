@@ -5,3 +5,10 @@
 - The restaurant analogy
 - Got confuesed with 304, 4xx and 5xx differences and confused HTML as a response. 
 - Going to revise the mistakes and learn the next days to the fullest and try to get 10/10 scores. 
+
+- The 304 Status code was something new, I cleared cache and hard reload gives 200 but when it is refreshed normally it gives 304. 
+
+
+- We learnt HTML basics, it's tags and elements. 
+- Made a few mistakes but rectified and learnt from it. 
+- Also used validator to check debugging and understanding how HTML works. 
