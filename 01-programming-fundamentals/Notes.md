@@ -1,12 +1,12 @@
-# Day 0 & Day 1 Notes: Setup and How the Web Works
+# Notes
 
 My AI Developer Academy · Study notes · 2 December 2026
 
 ## Summary
 
 - **Day 0** set up the development environment and the learning repository on GitHub.
-- **Day 1** covered how the web works: browsers, servers, requests, responses, HTML and status codes.
-- Day 1 score: **8/10**. Weak areas: HTTP status families (4xx vs 5xx), response vs HTML, browser caching (304).
+- **Day 1** covered how the web works: browsers, servers, requests, responses, HTML and status codes. Score: **8/10**. Weak areas: HTTP status families (4xx vs 5xx) and response vs HTML. The caching (304) puzzle is resolved.
+- **Day 2** covered HTML basics: tags, elements, the page skeleton, headings, paragraphs, nesting and the W3C validator. Score: **8/10**.
 
 ## Day 0: Environment and GitHub setup
 
@@ -157,7 +157,7 @@ curl.exe https://example.com
 - `example.com` request: method `GET`, status `304 Not Modified`.
 - `example.com/this-page-does-not-exist`: `404 Not Found`, page looked similar.
 - A news site: many requests, types seen: `text/html`, `gif`, `webp`, `fetch`, `document`.
-- **Open puzzle:** ticking *Disable cache* and refreshing did not change the `304`. To retest: clear the Network list, keep *Disable cache* ticked, hard reload with **Ctrl + Shift + R**, then check Request Headers for `If-None-Match` or `If-Modified-Since`. If it stays 304, a proxy or security tool on the network may be involved (unconfirmed).
+- **Resolved puzzle:** ticking *Disable cache* and refreshing did not change the `304`, but a hard reload with **Ctrl + Shift + R** returned `200`. A normal refresh asks the server "has this changed?" and gets `304`; a hard reload skips the saved copy and downloads everything again. Why *Disable cache* did not help is unknown.
 
 ### Why this matters for developers
 
@@ -201,8 +201,76 @@ curl.exe https://site.com  # see raw response body
 
 - HTTP status families (4xx vs 5xx) and what each tells me to check first
 - Response vs HTML (response = status + headers + body)
-- Browser caching and the 304 puzzle
+- Browser caching: normal refresh can give `304`; hard reload (Ctrl + Shift + R) gives `200`
+- Inline vs block nesting: inline elements go inside block elements
+- Answering every part of a question: what I would see, and why something matters
+
+## Day 2: HTML basics
+
+HTML (HyperText Markup Language) labels what is *on* a page. A **tag** is one label (`<p>` or `</p>`). An **element** is the opening tag, the content and the closing tag together.
+
+### Page skeleton
+
+| Part | Purpose |
+| --- | --- |
+| `<!DOCTYPE html>` | Tells the browser this is modern HTML |
+| `<html lang="en">` | Wraps the page; `lang` helps screen readers and translators |
+| `<head>` | Information about the page, not shown on it: tab title, character encoding, later the links to CSS and JavaScript |
+| `<meta charset="UTF-8">` | Letter encoding, so symbols display correctly |
+| `<title>` | Text on the browser tab, in bookmarks and in search results |
+| `<body>` | Everything the visitor sees |
+| `<h1>` to `<h6>` | Headings, largest to smallest; one `<h1>` per page |
+| `<p>` | Paragraph |
+| `<strong>`, `<em>` | Bold and italic words inside a line |
+
+### Nesting rule
+
+Block elements (`<p>`, `<h1>` to `<h6>`) make whole sections. Inline elements (`<strong>`, `<em>`) style words inside them. The inline element goes inside the block element: `<p><strong>text</strong></p>`, never `<strong><p>text</p></strong>`.
+
+### Lessons
+
+- The browser silently repairs HTML mistakes. A missing `</p>` still renders fine.
+- A mistyped closing tag (`<h1>` where `</h1>` belongs) changed the page: the paragraph ended up inside a second heading and showed large and bold. No error message appears, so I must check tags myself.
+- DevTools **Elements** tab shows how the browser understood my HTML, not what I typed.
+- The **W3C Markup Validator** checks HTML against the rules. Run it before and after fixing.
+
+### My final index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>About Me</title>
+    </head>
+    <body>
+        <h1>Maheshkumar Selvakumar</h1>
+        <p><strong>I am an aspiring AI developer</strong></p>
+        <h2>About Me</h2>
+        <p>I am working as a Team lead</p>
+        <h3><em>Hobbies</em></h3>
+        <p>Anime</p>
+    </body>
+</html>
+```
+
+The validator reported no errors or warnings after the fixes.
+
+### Day 2 result
+
+Score: **8/10**. Quiz answers 3 and 4 were incomplete at first: I named the fault but not what I would see, and I explained why `<head>` is invisible but not why it matters. My first file had three errors (two reversed nestings and one missing `</p>`), all fixed by me from hints.
+
+### New vocabulary
+
+| Term | Meaning |
+| --- | --- |
+| Tag | One label, opening or closing, such as `<p>` or `</p>` |
+| Element | Opening tag + content + closing tag |
+| Block element | Makes a whole section (paragraph, heading) |
+| Inline element | Styles words inside a block (`<strong>`, `<em>`) |
+| Nesting | Elements placed inside other elements |
+| Validator | Tool that checks HTML against the rules |
 
 ## Next
 
-Day 2: HTML basics. Build my first webpage.
+Day 3: links, images and lists in HTML.
