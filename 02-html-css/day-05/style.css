@@ -1,0 +1,16 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f1ea;
+    color: #39352f;
+}
+
+.card {
+    width: 300px;
+    padding: 40px;
+    border: 3px dashed #263a32;
+    margin: 40px auto;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    border-radius: 10px;
+    text-align: center;
+}
