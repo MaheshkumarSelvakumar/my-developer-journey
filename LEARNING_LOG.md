@@ -16,3 +16,8 @@
 - We learnt about Links, Images, links. 
 - In Lists we learnt - Ordered and unordered list. 
 - We created multiple pages and linked them using anchor tag. 
+
+Day 4:
+- We learnt CSS, It's selectors, parameters and values
+- we learnt about contrast checker to give the page a good look.
+- We learnt about classes in CSS, text-align and giving margin to the elements.

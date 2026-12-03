@@ -5,7 +5,8 @@
 - Day 1: how the web works, score 8/10
 - Day 2: HTML basics 
 - Day 3: Links, Images, Lists
+- Day 4: CSS
 
 ## Next
-- Day 4
 
+- Day 5

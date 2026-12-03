@@ -1,0 +1,27 @@
+
+body {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    background-color: #f4f1ea;
+    color: #39352f;
+}
+
+h1 {
+    color: #263a32;
+    text-align: center;
+}
+
+h2 {
+    color: #754653;
+}
+
+a {
+    color: #754653;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+.highlight {
+    background-color: #d9cbb5;
+}
