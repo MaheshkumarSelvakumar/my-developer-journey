@@ -8,13 +8,14 @@
 - Day 4: CSS basics, score 8/10
 - Day 5: box model (content, padding, border, margin), score 9/10
 - Day 6: flexbox (axes, gap, wrap, grow), quiz 8/10
+- Day 7: revision (8/8) and Week 1 project, score 8/10
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
 - Margin collapsing: the measured gap between two cards was 40 px, not 80 px
 - Six boxes fitting in a 500 px shelf: default flex-shrink squeezes them; flex-wrap makes them wrap instead
 - Rejected push (fetch first): GitHub had commits my laptop lacked; fixed with git pull --no-rebase, then push (merge commit 38c45c3)
+- Week 1 project: landing page committed (624f6a1)
 
 ## Next
-- Day 7: project day (revise weak areas, then a Week 1 project)
 - Day 8: Week 1 assessment
