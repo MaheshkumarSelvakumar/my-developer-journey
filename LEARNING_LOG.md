@@ -1,23 +1,44 @@
 # Learning Log
 
-- learnt Response | Request | Status Code
-- Git Commands and it's functions
+## Day 1: How the web works
+- Learnt request, response, status codes
+- Git commands and their functions
 - The restaurant analogy
-- Got confuesed with 304, 4xx and 5xx differences and confused HTML as a response. 
-- Going to revise the mistakes and learn the next days to the fullest and try to get 10/10 scores. 
+- Got confused by 304, 4xx and 5xx differences, and confused HTML as a response
+- The 304 status code was new: a hard reload gives 200, a normal refresh gives 304
+- Plan: revise the mistakes and aim for 10/10
 
-- The 304 Status code was something new, I cleared cache and hard reload gives 200 but when it is refreshed normally it gives 304. 
+## Day 2: HTML basics
+- Tags and elements
+- Made a few mistakes, fixed them and learnt from them
+- Used the validator to check my work and understand how HTML works
 
+## Day 3: Links, images, lists
+- Ordered and unordered lists
+- Created multiple pages and linked them with the anchor tag
 
-- We learnt HTML basics, it's tags and elements. 
-- Made a few mistakes but rectified and learnt from it. 
-- Also used validator to check debugging and understanding how HTML works. 
+## Day 4: CSS basics
+- Selectors, properties and values
+- Contrast checker for readable colours
+- Classes, text-align, margins
 
-- We learnt about Links, Images, links. 
-- In Lists we learnt - Ordered and unordered list. 
-- We created multiple pages and linked them using anchor tag. 
+## Day 5: Box model
+- Content, padding, border, margin
+- Margin collapsing: the gap between two cards was 40 px, not 80 px
 
-Day 4:
-- We learnt CSS, It's selectors, parameters and values
-- we learnt about contrast checker to give the page a good look.
-- We learnt about classes in CSS, text-align and giving margin to the elements.
+## Day 6: Flexbox
+- Main and cross axis, gap, wrap, grow
+- Wrap happens before shrink
+- Fixed a rejected push with git pull --no-rebase (merge commit 38c45c3)
+
+## Day 7: Revision and Week 1 project
+- Revision quiz 8/8
+- Built the landing page (commit 624f6a1)
+
+## Day 8: Week 1 assessment, Part 1
+- Used external references and ChatGPT, so it does not count as independent
+- Closed-book retest owed
+
+## Day 9: Variables and conditions (in progress)
+- Switched to concepts-first mode: read, predict, review, prompt
+- 7-day compressed plan set (see ROADMAP.md)

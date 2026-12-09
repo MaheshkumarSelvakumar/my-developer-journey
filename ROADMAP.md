@@ -2,15 +2,19 @@
 
 Goal: become an independent full-stack developer who works well with AI.
 Stack: HTML/CSS/JavaScript, React, Node.js + Express, PostgreSQL.
+Teaching mode: concepts first; read, predict, review and prompt; minimal hand-coding.
 
 | Phase | Days | Focus |
 |---|---|---|
-| 1. Foundations | 1-10 | Git/GitHub, web basics, HTML, CSS |
-| 2. JavaScript | 11-24 | Core programming and the DOM |
-| 3. React | 25-38 | Components, state, API calls |
-| 4. Backend + databases | 39-55 | Express, REST APIs, SQL, auth |
-| 5. AI features + deployment | 56-75+ | AI APIs, deploy |
-| 6. Portfolio | 76-120 | Testing, polish, 2-3 big projects |
+| 1. Foundations | 1-8 | Git/GitHub, web basics, HTML, CSS (done) |
+| 2. JavaScript essentials | 9-15 | Compressed plan below |
+| 3. Prompt engineering + vibe coding | 16-24 (tentative) | Prompting, AI coding tools, reviewing AI code |
+| 4. React | 25-38 (tentative) | Components, state, API calls |
+| 5. Backend + databases | 39-55 (tentative) | Express, REST APIs, SQL, auth |
+| 6. AI features + deployment | 56-75+ (tentative) | AI APIs, deploy |
+| 7. Portfolio | 76-120 | Testing, polish, 2-3 big projects |
+
+Phases 3-7 are tentative. Re-plan on Day 15 after the retest.
 
 ## Compressed Plan: Days 9-15 (set on Day 9)
 
