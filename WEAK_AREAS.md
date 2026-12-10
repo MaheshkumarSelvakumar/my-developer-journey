@@ -24,3 +24,6 @@
 | Wrap vs shrink | Used flex-shrink to reason about a wrapping container | Open; wrap happens before shrink |
 | max-width vs outer width | Expected max-width to cap the outer width; it caps the content width | Open |
 | Reporting file changes | Changed reviewed files without saying so | Open |
+| String vs number | Said "42" is a number | Open; retest Day 10 |
+| Precise bug diagnosis | Said "compares only the numbers" instead of "hardcoded literal instead of variable" | Open |
+| Trusting AI rewrites | Prompt 1 rewrite added a bug that looked fine | Open; always test AI code |

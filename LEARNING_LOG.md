@@ -39,6 +39,10 @@
 - Used external references and ChatGPT, so it does not count as independent
 - Closed-book retest owed
 
-## Day 9: Variables and conditions (in progress)
-- Switched to concepts-first mode: read, predict, review, prompt
-- 7-day compressed plan set (see ROADMAP.md)
+## Day 9: Variables, types, conditions
+- const vs let; types (string, number, boolean); "42" is a string
+- if/else and >=
+- Divide by 0 gives Infinity, no error; validate inputs and throw
+- toFixed returns a string
+- Scoped prompts beat vague ones; AI code can add bugs (hardcoded 10)
+- Scope: function variables are invisible outside the function

@@ -10,12 +10,10 @@
 - Day 6: flexbox (axes, gap, wrap, grow), quiz 8/10
 - Day 7: revision (8/8) and Week 1 project, score 8/10
 - Day 8: Week 1 assessment Part 1 done WITH external help (references, ChatGPT). Not counted as an independent score.
+- Day 9: variables, types, conditions, AI code review (completed, not scored)
 
 ## Owed
 - Closed-book retest of Week 1 assessment (planned Day 15)
-
-## In progress
-- Day 9: variables and conditions (tip.js), read-and-review mode
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
@@ -25,4 +23,4 @@
 - Week 1 project: landing page committed (624f6a1)
 
 ## Next
-- Days 10-15: see ROADMAP.md, "Compressed Plan: Days 9-15"
+- Day 10: functions, arrays, loops

@@ -5,3 +5,7 @@
 - Skills: HTML structure, CSS box model, flexbox (navbar, wrapping card row), contrast, validation
 - Result: navbar, intro, 7 cards (rows of 3, 3, 1 at 900 px cap), footer
 - Lessons: max-width limits content width, not outer width; wrap before shrink; re-validate after every edit
+## Tiny experiment: Tip splitter (Day 9)
+- Folder: 03-javascript/day-09/ (tip.js, splitbill.js)
+- Skills: variables, conditions, validation, reviewing AI code
+- Lessons: divide by 0 gives Infinity; AI rewrites can add bugs; test them
