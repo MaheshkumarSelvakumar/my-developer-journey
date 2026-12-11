@@ -46,3 +46,11 @@
 - toFixed returns a string
 - Scoped prompts beat vague ones; AI code can add bugs (hardcoded 10)
 - Scope: function variables are invisible outside the function
+
+## Day 10: Functions, arrays, loops
+- Function: parameters in, return out; return also stops the function
+- Array index starts at 0; last index is length - 1
+- for loop: start, check, step
+- i <= length is an off-by-one bug: reads undefined, total becomes NaN
+- Find-the-largest pattern; tested with max in first and last position
+- Empty array: largest is undefined, needs a check

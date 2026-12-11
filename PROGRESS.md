@@ -11,6 +11,7 @@
 - Day 7: revision (8/8) and Week 1 project, score 8/10
 - Day 8: Week 1 assessment Part 1 done WITH external help (references, ChatGPT). Not counted as an independent score.
 - Day 9: variables, types, conditions, AI code review (completed, not scored)
+- Day 10: functions, arrays, loops, AI-added feature (completed, not scored)
 
 ## Owed
 - Closed-book retest of Week 1 assessment (planned Day 15)
@@ -21,6 +22,8 @@
 - Six boxes fitting in a 500 px shelf: default flex-shrink squeezes them; flex-wrap makes them wrap instead
 - Rejected push (fetch first): GitHub had commits my laptop lacked; fixed with git pull --no-rebase, then push (merge commit 38c45c3)
 - Week 1 project: landing page committed (624f6a1)
+- Divide by zero: JavaScript gives Infinity, not an error; validate inputs and throw
+- NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
 
 ## Next
-- Day 10: functions, arrays, loops
+- - Day 11: objects and the DOM

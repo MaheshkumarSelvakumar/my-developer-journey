@@ -9,3 +9,7 @@
 - Folder: 03-javascript/day-09/ (tip.js, splitbill.js)
 - Skills: variables, conditions, validation, reviewing AI code
 - Lessons: divide by 0 gives Infinity; AI rewrites can add bugs; test them
+## Tiny experiment: Expenses (Day 10)
+- Folder: 03-javascript/day-10/ (expenses.js)
+- Skills: functions, arrays, for loops, find-the-largest, AI-added feature
+- Lessons: off-by-one gives NaN; test with data in different positions; check empty arrays

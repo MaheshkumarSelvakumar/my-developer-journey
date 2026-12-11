@@ -27,3 +27,6 @@
 | String vs number | Said "42" is a number | Open; retest Day 10 |
 | Precise bug diagnosis | Said "compares only the numbers" instead of "hardcoded literal instead of variable" | Open |
 | Trusting AI rewrites | Prompt 1 rewrite added a bug that looked fine | Open; always test AI code |
+| Off-by-one errors | Predicted undefined, got NaN; did not name the bug | Open; retest Day 15 |
+| Empty-input edge cases | Predicted 0 for the largest of an empty array (it is undefined) | Open |
+| Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself |
