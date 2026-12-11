@@ -12,6 +12,7 @@
 - Day 8: Week 1 assessment Part 1 done WITH external help (references, ChatGPT). Not counted as an independent score.
 - Day 9: variables, types, conditions, AI code review (completed, not scored)
 - Day 10: functions, arrays, loops, AI-added feature (completed, not scored)
+- Day 11: objects, DOM, reading stack traces, AI-extended expense tracker (completed, not scored; quiz 5/5)
 
 ## Owed
 - Closed-book retest of Week 1 assessment (planned Day 15)
@@ -26,4 +27,4 @@
 - NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
 
 ## Next
-- - Day 11: objects and the DOM
+- Day 12: Events, forms | Interactive tracker |
