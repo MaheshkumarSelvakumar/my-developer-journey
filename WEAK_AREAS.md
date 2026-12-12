@@ -13,8 +13,8 @@
 | Color contrast | Aim for 4.5:1 or better; copy ratios exactly from the checker | Passed Day 7 |
 | Review before commit | Send files for review before committing | Followed on Days 6 and 7; keep doing it |
 | Validator habit | Run it before fixing and report the result | Followed on Day 7; re-run after every edit |
-| Answering every part of a question | Skipped confirmation questions three times in the project | Open (recurred 3x on Day 11) | 
-| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11 |
+| Answering every part of a question | Skipped confirmation questions three times in the project | Open (recurred 3x on Day 11) Day 12: skipped address bar in task 4 | 
+| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); still Open |
 | Container vs item properties | Wrong element three times on Day 6; hedged ".intro flex item / block" in the project plan | Open; retest Day 15 |
 | Naming errors | Gave the fix but not the diagnosis | Open; improved on Day 7 revision |
 | Content typos | Capitalisation and proofreading ("mail axis" for "main axis") | Open |
@@ -29,6 +29,10 @@
 | Trusting AI rewrites | Prompt 1 rewrite added a bug that looked fine | Open; always test AI code |
 | Off-by-one errors | Predicted undefined, got NaN; did not name the bug | Improved Day 11 (diagnosed correctly); retest Day 15 |
 | Empty-input edge cases | Predicted 0 for the largest of an empty array (it is undefined) | Open |
-| Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself; Day 11: explained what, not why (isNaN, ||) |
+| Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself; Day 11: explained what, not why (isNaN, ||) Improved Day 12: explained why for render(); keep giving the why |
 | Exact values | Described [].length instead of giving 0 | Open |
 | Reading errors | Copied only the bottom of the stack trace; read TYPE → NAME → LINE:COL | Improved Day 11 |
+| Following the stated order | Ran the AI's code before the prompt was approved; sent the whole prompt when only the changed lines were asked for | Open |
+| Per-pass loop variable | Said each button remembers its i but not why (let makes a fresh i on every pass) | Open; retest Day 15 |
+| Form default behaviour | Guessed ?name=Asha for an input with no name attribute | Passed Day 12 retest (observed ?) |
+| Single source of truth | Explained it with the tracker | Passed Day 12 (Q5) |
