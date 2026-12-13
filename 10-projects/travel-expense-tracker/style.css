@@ -1,0 +1,122 @@
+:root {
+  --sky: #e6eef3;
+  --ink: #14324a;
+  --paper: #ffffff;
+  --teal: #0b6e75;
+  --line: #b8cbd6;
+  --danger: #b3261e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.tracker {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--paper);
+  border-top: 8px solid var(--teal);
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.6rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+button {
+  font: inherit;
+  border-radius: 6px;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  background: var(--teal);
+  color: var(--paper);
+  cursor: pointer;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+#error-message {
+  min-height: 1.5em;
+  margin: 8px 0;
+  color: var(--danger);
+}
+
+#expense-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+#expense-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.expense-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.delete-button {
+  padding: 4px 10px;
+  background: var(--paper);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.totals {
+  padding-top: 8px;
+  border-top: 3px dashed var(--line);
+}
+
+.totals p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.totals strong {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+#rate-info {
+  font-size: 0.875rem;
+}

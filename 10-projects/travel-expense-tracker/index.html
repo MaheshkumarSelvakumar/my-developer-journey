@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="tracker">
+    <h1>Travel Expense Tracker</h1>
+
+    <form id="expense-form">
+      <label for="expense-name">Expense name</label>
+      <input type="text" id="expense-name" placeholder="Hotel, taxi, lunch">
+
+      <label for="expense-amount">Amount (INR)</label>
+      <input type="text" id="expense-amount" inputmode="decimal" placeholder="1500">
+
+      <button type="submit">Add</button>
+    </form>
+
+    <p id="error-message" role="alert"></p>
+
+    <ul id="expense-list"></ul>
+
+    <section class="totals" aria-live="polite">
+      <p>Total in INR <strong id="total-inr"></strong></p>
+      <p>Total in USD <strong id="total-usd"></strong></p>
+      <p id="rate-info"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
