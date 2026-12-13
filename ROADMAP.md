@@ -1,20 +1,56 @@
 # My Developer Journey: Roadmap
 
-Goal: become an independent full-stack developer who works well with AI.
-Stack: HTML/CSS/JavaScript, React, Node.js + Express, PostgreSQL.
-Teaching mode: concepts first; read, predict, review and prompt; minimal hand-coding.
+Goal: become an independent full-stack developer who works well with AI, then learn to build AI models.
+Stack: HTML/CSS/JavaScript, React, Node.js + Express, PostgreSQL. Python is added in Phase 2 only.
+Teaching mode: concepts first; read, predict, review and prompt; minimal hand-coding. Revisit on Day 15.
 
-| Phase | Days | Focus |
-|---|---|---|
-| 1. Foundations | 1-8 | Git/GitHub, web basics, HTML, CSS (done) |
-| 2. JavaScript essentials | 9-15 | Compressed plan below |
-| 3. Prompt engineering + vibe coding | 16-24 (tentative) | Prompting, AI coding tools, reviewing AI code |
-| 4. React | 25-38 (tentative) | Components, state, API calls |
-| 5. Backend + databases | 39-55 (tentative) | Express, REST APIs, SQL, auth |
-| 6. AI features + deployment | 56-75+ (tentative) | AI APIs, deploy |
-| 7. Portfolio | 76-120 | Testing, polish, 2-3 big projects |
+## Phase 1: Full-stack development with AI-assisted coding (about 60 days in total)
 
-Phases 3-7 are tentative. Re-plan on Day 15 after the retest.
+Days 0-12 done. Days 13-15: see "Compressed Plan: Days 9-15" below.
+Rules:
+- Move on only after passing each "Done when".
+- Gate-first: at the start of each stage, take its "Done when" check. If I pass it unaided, skip the rest of that stage's days.
+- Day 30 and Day 45 are plan resets: planned days are compared with actual days, and the remaining stages are re-cut from my scores.
+- The Day 15 closed-book retest is never compressed.
+- Planned days are estimates, and repeated process mistakes cost days.
+
+| Stage | Topic | Planned days | Done when I can |
+|---|---|---|---|
+| 1-2 | Web, HTML, CSS, JS, DOM, events | 0-12 (done) | explain request/response, build the tracker, explain render() |
+| 3 | JSON, fetch, async, combine, closed-book retest | 13-15 (3) | show a page using real API data; pass the retest without help |
+| 4 | LLM basics + prompt engineering | 16-18 (3) | explain tokens, context and hallucination; compare 5 prompts for one task |
+| 5 | Vibe-coding workflow + Git branches and pull requests | 19-21 (3) | ship a feature through plan, prompt, review, test and PR; catch one AI bug |
+| 6 | Node.js, Express, REST (with tests) | 22-27 (6) | build a 4-route API, test it with curl and a test file, explain its status codes |
+| 7 | SQL and PostgreSQL | 28-32 (5) | write queries and joins by hand; connect the database to Express |
+| 8 | React basics | 33-39 (7) | build a props-and-state app that calls my API |
+| 9 | Auth, validation, security | 40-43 (4) | log in, hash passwords, keep secrets in env, explain each |
+| 10 | Debugging and test review | 44-45 (2) | read a stack trace unaided; catch a regression with a test |
+| 11 | First AI app: LLM API, structured output, prompt templates | 46-51 (6) | run a working app with the key server-side only and errors handled |
+| 12 | RAG and embeddings (stretch) | 52-54 (3) | answer questions from my own documents |
+| 13 | Deploy, document, portfolio | 55-58 (4) | give a live URL and README with no secrets committed |
+
+Portfolio projects: expense tracker (base), full-stack app with auth (stages 6-9), AI app (stage 11).
+
+## Phase 2: AI Model Development (required)
+
+Starts after the first full-stack AI app is deployed.
+Free tools first. I hand-write more of the core code.
+Day counts are minimums; the "Done when" gates decide when to move on. A realistic total is 80-90 days.
+
+| Stage | Topic | Est. days | Done when I can |
+|---|---|---|---|
+| 1 | Python | 10 | write small scripts without AI |
+| 2 | Maths: vectors, probability, gradients | 8 | explain each with an example |
+| 3 | Machine learning basics | 8 | train and test a simple model; explain train/test split and overfitting |
+| 4 | Neural networks | 7 | explain how one learns; write a one-neuron network with gradient descent by hand, no library |
+| 5 | PyTorch | 5 | write a training loop |
+| 6 | Transformers and LLM training | 6 | explain attention and tokens |
+| 7 | Fine-tune a small model | 6 | compare results before and after |
+| 8 | Train a tiny LLM | 5 | generate text from my own model |
+| 9 | Evaluate and deploy | 5 | ship it with documented limits |
+
+Before Stage 5: verify the current free GPU options and their limits.
+Finishing Phase 2 means I can train and ship a small model. It does not make me an ML engineer.
 
 ## Compressed Plan: Days 9-15 (set on Day 9)
 
