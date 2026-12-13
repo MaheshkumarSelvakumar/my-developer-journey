@@ -14,6 +14,7 @@
 - Day 10: functions, arrays, loops, AI-added feature (completed, not scored)
 - Day 11: objects, DOM, reading stack traces, AI-extended expense tracker (completed, not scored; quiz 5/5)
 - Day 12: events, forms, preventDefault, render() from the array, delete by index, AI refactor reviewed (completed, not scored; quiz 5/5)
+- Day 13: JSON, fetch, async/await, try/catch/finally, response.ok, AI-built todos loader reviewed (completed, not scored; quiz 5/5)
 
 ## Owed
 - Closed-book retest of Week 1 assessment (planned Day 15)
@@ -28,4 +29,4 @@
 - NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
 
 ## Next
-- Day 13: JSON, fetch, async
+- - Day 14: combine everything (mini-app built with AI help, then reviewed)
