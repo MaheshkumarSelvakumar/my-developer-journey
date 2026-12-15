@@ -2,7 +2,7 @@
 
 | Topic | What went wrong | Status |
 |---|---|---|
-| Independent work | Week 1 assessment Part 1 done with external help | Open; closed-book retest owed (Day 15) |
+| Independent work | Week 1 assessment Part 1 done with external help | Resolved Day 15, closed-book retest done |
 | HTTP status families | Treated 404 as a server fault; 4xx vs 5xx | Passed Day 7 |
 | Response vs HTML | HTML is only the body of a response | Passed Day 7 |
 | Browser caching (304) | Disable-cache test did not give 200 at first | Resolved: hard reload gives 200; normal refresh gives 304 |
@@ -15,11 +15,11 @@
 | Validator habit | Run it before fixing and report the result | Followed on Day 7; re-run after every edit |
 | Answering every part of a question | Skipped confirmation questions three times in the project | Open (recurred 3x on Day 11) Day 12: skipped address bar in task 4; Day 13: omitted list and button observations, and the pasted files; Day 14: skipped P7 and P8; open | 
 | Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); Day 13: observed block matched my prediction word for word (fetch-safe test); the retest with exact output passed; Day 14: first output relabelled, later raw; Open |
-| Container vs item properties | Wrong element three times on Day 6; hedged ".intro flex item / block" in the project plan | Open; retest Day 15 |
+| Container vs item properties | Wrong element three times on Day 6; hedged ".intro flex item / block" in the project plan | Passed Day 15 |
 | Naming errors | Gave the fix but not the diagnosis | Open; improved on Day 7 revision |
 | Content typos | Capitalisation and proofreading ("mail axis" for "main axis") | Open |
-| Inventing errors | Claimed a missing brace that was present | Open; retest Day 15 |
-| Axis rule | Guessed layouts from property names instead of direction, then main axis, then property | Open; retest Day 15 |
+| Inventing errors | Claimed a missing brace that was present | Passed Day 15 |
+| Axis rule | Guessed layouts from property names instead of direction, then main axis, then property | Passed Day 15 |
 | Debugging checklists | Answered "yes" to checks I had not done (hard refresh) | Open |
 | Wrap vs shrink | Used flex-shrink to reason about a wrapping container | Open; wrap happens before shrink; Day 14: wrong once, correct after correction; open |
 | max-width vs outer width | Expected max-width to cap the outer width; it caps the content width | Open |
@@ -27,7 +27,7 @@
 | String vs number | Said "42" is a number | Passed Day 11 quiz |
 | Precise bug diagnosis | Said "compares only the numbers" instead of "hardcoded literal instead of variable" | Open |
 | Trusting AI rewrites | Prompt 1 rewrite added a bug that looked fine | Open; always test AI code |
-| Off-by-one errors | Predicted undefined, got NaN; did not name the bug | Improved Day 11 (diagnosed correctly); Day 14: passed; retest Day 15 |
+| Off-by-one errors | Predicted undefined, got NaN; did not name the bug | Improved Day 11 (diagnosed correctly); Passed Day 15 |
 | Empty-input edge cases | Predicted 0 for the largest of an empty array (it is undefined) | Open |
 | Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself; Day 11: explained what, not why (isNaN, ||) Improved Day 12-13: explains why (try/catch/finally) |
 | Exact values | Described [].length instead of giving 0 | Open |
@@ -36,6 +36,8 @@
 | Per-pass loop variable | Said each button remembers its i but not why (let makes a fresh i on every pass) | Open; Day 14: missed closure at first, correct in quiz; retest Day 15 |
 | Form default behaviour | Guessed ?name=Asha for an input with no name attribute | Passed Day 12 retest (observed ?) |
 | Single source of truth | Explained it with the tracker | Passed Day 12 (Q5) |
-| Exact test steps | Double-click test: clicked 10 times, not 2; reported Network rows, not the console lines requested | Open; retest Day 15 |
-| Typing values exactly | Used .invalid1 instead of .invalid | Open |
+| Exact test steps | Double-click test: clicked 10 times, not 2; reported Network rows, not the console lines requested | Day 15: assumed existing data; open |
+| Typing values exactly | Used .invalid1 instead of .invalid | Passed Day 15 |
 | Pass: JSON and fetch basics | Trailing comma, stringify/parse, response.ok vs rejection | Passed Day 13 (quiz 5/5) |
+| box model arithmetic || padding counted as 20 per side; open |
+| values not in the data || use only numbers I can point to; open |

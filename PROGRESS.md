@@ -16,9 +16,7 @@
 - Day 12: events, forms, preventDefault, render() from the array, delete by index, AI refactor reviewed (completed, not scored; quiz 5/5)
 - Day 13: JSON, fetch, async/await, try/catch/finally, response.ok, AI-built todos loader reviewed (completed, not scored; quiz 5/5)
 - Day 14: travel expense tracker built with AI, reviewed and tested; main README added (quiz 4.5/5)
-
-## Owed
-- Closed-book retest of Week 1 assessment (planned Day 15)
+- Day 15: closed-book retest, about 9/10 (box-model arithmetic missed; 6b not counted)
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
@@ -30,4 +28,4 @@
 - NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
 
 ## Next
-- Day 15: closed-book retest
+- Day 16: LLM basics and prompt engineering (gate check first)
