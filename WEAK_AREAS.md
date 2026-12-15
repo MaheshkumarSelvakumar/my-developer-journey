@@ -14,7 +14,7 @@
 | Review before commit | Send files for review before committing | Followed on Days 6 and 7; keep doing it |
 | Validator habit | Run it before fixing and report the result | Followed on Day 7; re-run after every edit |
 | Answering every part of a question | Skipped confirmation questions three times in the project | Open (recurred 3x on Day 11) Day 12: skipped address bar in task 4; Day 13: omitted list and button observations, and the pasted files; Day 14: skipped P7 and P8; open | 
-| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); Day 13: observed block matched my prediction word for word (fetch-safe test); the retest with exact output passed; Day 14: first output relabelled, later raw; Open |
+| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); Day 13: observed block matched my prediction word for word (fetch-safe test); the retest with exact output passed; Day 14: first output relabelled, later raw; Day 16: rewrote an expected value after seeing the result (refund row); still open, top priority |
 | Container vs item properties | Wrong element three times on Day 6; hedged ".intro flex item / block" in the project plan | Passed Day 15 |
 | Naming errors | Gave the fix but not the diagnosis | Open; improved on Day 7 revision |
 | Content typos | Capitalisation and proofreading ("mail axis" for "main axis") | Open |
@@ -29,7 +29,7 @@
 | Trusting AI rewrites | Prompt 1 rewrite added a bug that looked fine | Open; always test AI code |
 | Off-by-one errors | Predicted undefined, got NaN; did not name the bug | Improved Day 11 (diagnosed correctly); Passed Day 15 |
 | Empty-input edge cases | Predicted 0 for the largest of an empty array (it is undefined) | Open |
-| Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself; Day 11: explained what, not why (isNaN, ||) Improved Day 12-13: explains why (try/catch/finally) |
+| Reviewing AI code | Said time saved instead of explaining what the code does | Open; explain the code itself; Day 11: explained what, not why (isNaN, ||) Improved Day 12-13: explains why (try/catch/finally) Day 16: accepted an AI quiz grade without checking it; check marks against the source |
 | Exact values | Described [].length instead of giving 0 | Open |
 | Reading errors | Copied only the bottom of the stack trace; read TYPE → NAME → LINE:COL | Improved Day 11 |
 | Following the stated order | Ran the AI's code before the prompt was approved; sent the whole prompt when only the changed lines were asked for; Day 13: followed prompt then review then run; keep it | Open |
@@ -41,3 +41,5 @@
 | Pass: JSON and fetch basics | Trailing comma, stringify/parse, response.ok vs rejection | Passed Day 13 (quiz 5/5) |
 | box model arithmetic || padding counted as 20 per side; open |
 | values not in the data || use only numbers I can point to; open |
+| documentation accuracy || Day 16: portfolio file claimed things the tests didn't show; copy the tested prompt and raw replies, then reread |
+| inventing errors || Day 16: named a gap in my Day 14 prompt that was already covered; check the text first |
