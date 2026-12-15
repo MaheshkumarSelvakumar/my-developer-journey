@@ -29,7 +29,7 @@ Rules:
 | 12 | RAG and embeddings (stretch) | 52-54 (3) | answer questions from my own documents |
 | 13 | Deploy, document, portfolio | 55-58 (4) | give a live URL and README with no secrets committed |
 
-Portfolio projects: expense tracker (base), full-stack app with auth (stages 6-9), AI app (stage 11).
+Portfolio projects: a new mini project in each stage, in a new domain, with no reuse of earlier code. Bigger projects after the backend and database stages, after the full-stack app with login, and after the first AI app.
 
 ## Phase 2: AI Model Development (required)
 
