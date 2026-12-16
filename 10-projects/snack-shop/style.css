@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #fffbea;
+  color: #2b2118;
+  text-align: center;
+}
+
+header {
+  padding: 24px 16px;
+  background-color: #7a1f1f;
+  color: #ffffff;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+#snack-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.snack-card {
+  width: 200px;
+  padding: 16px;
+  background-color: #ffffff;
+  border: 2px solid #e0a526;
+  border-radius: 8px;
+}
+
+@media (max-width: 480px) {
+  .snack-card {
+    width: 100%;
+  }
+}
