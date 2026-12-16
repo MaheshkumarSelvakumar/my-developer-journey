@@ -26,16 +26,33 @@ Rules:
 | 9 | Auth, validation, security | 40-43 (4) | log in, hash passwords, keep secrets in env, explain each |
 | 10 | Debugging and test review | 44-45 (2) | read a stack trace unaided; catch a regression with a test |
 | 11 | First AI app: LLM API, structured output, prompt templates | 46-51 (6) | run a working app with the key server-side only and errors handled |
-| 12 | RAG and embeddings (stretch) | 52-54 (3) | answer questions from my own documents |
+| 12 | RAG and embeddings (stretch, in a future project) | 52-54 (3) | answer questions from my own documents |
 | 13 | Deploy, document, portfolio | 55-58 (4) | give a live URL and README with no secrets committed |
 
-Portfolio projects: a new mini project in each stage, in a new domain, with no reuse of earlier code. Bigger projects after the backend and database stages, after the full-stack app with login, and after the first AI app.
+Portfolio projects: one main project, the Snack Shop (10-projects/snack-shop/), grows stage by stage from Stage 4. No new mini project per stage. RAG and the Phase 2 model are separate, later projects.
+
+## Main project: Snack Shop (one seller, homemade snacks)
+
+| Stage | What is added |
+|---|---|
+| 4 | MVP: snack list, cart, total in whole rupees, checkout form, "Order placed" |
+| 5 | Snack box builder with a budget bar, through a branch and pull request |
+| 6 | 4 routes: list snacks, one snack, place order, view order |
+| 7 | Tables for snacks, orders and order items |
+| 8 | Screens rebuilt in React |
+| 9 | Owner login, order history, test payment; server calculates the total |
+| 10 | Test for the cart total |
+| 11 | AI shop assistant |
+| 13 | Deploy and document |
+
+Payment rule: test mode or a pretend payment only. No real money and no real card data. Verify a provider's terms and cost before using it.
 
 ## Phase 2: AI Model Development (required)
 
 Starts after the first full-stack AI app is deployed.
 Free tools first. I hand-write more of the core code.
 Day counts are minimums; the "Done when" gates decide when to move on. A realistic total is 80-90 days.
+Phase 2 work stays outside the Snack Shop, in its own folder.
 
 | Stage | Topic | Est. days | Done when I can |
 |---|---|---|---|
