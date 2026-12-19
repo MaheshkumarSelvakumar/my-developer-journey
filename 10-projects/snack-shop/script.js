@@ -1,3 +1,5 @@
+const MAX_QUANTITY = 99;
+
 const snacks = [
   { id: 1, name: "Murukku", price: 60 },
   { id: 2, name: "Banana chips", price: 80 },
@@ -46,12 +48,28 @@ function createButton(label, onClick) {
   return button;
 }
 
+function showMaximumError(item) {
+  const row = cartList.querySelector(
+    `[data-snack-id="${item.snack.id}"]`
+  );
+
+  const input = row.querySelector(".quantity-input");
+  const message = row.querySelector(".error-message");
+
+  input.value = item.quantity;
+  message.textContent = "Maximum quantity allowed is 99.";
+}
+
 function addToCart(snack) {
   const item = cart.find(function (entry) {
     return entry.snack.id === snack.id;
   });
 
   if (item) {
+    if (item.quantity >= MAX_QUANTITY) {
+      showMaximumError(item);
+      return;
+    }
     item.quantity = item.quantity + 1;
   } else {
     cart.push({ snack: snack, quantity: 1 });
@@ -60,6 +78,10 @@ function addToCart(snack) {
 }
 
 function changeQuantity(item, change) {
+  if (item.quantity + change > MAX_QUANTITY) {
+    showMaximumError(item);
+    return;
+  }
   // Never go below 1. The Remove button deletes the item.
   item.quantity = Math.max(1, item.quantity + change);
   showCart();
@@ -81,6 +103,11 @@ function updateQuantity(item, input, message) {
     message.textContent = "Enter a whole number, 0 or more.";
     input.value = item.quantity; // put back the last valid quantity
     return; // stop here, so the cart and total don't change
+  }
+
+  if (quantity > MAX_QUANTITY) {
+    showMaximumError(item);
+    return;
   }
 
   if (quantity === 0) {
@@ -108,6 +135,7 @@ function showCart() {
 
     const row = document.createElement("div");
     row.className = "cart-row";
+    row.dataset.snackId = item.snack.id;
 
     const text = document.createElement("span");
     text.textContent = `${item.snack.name} (₹${item.snack.price}) = ₹${itemTotal}`;
@@ -115,6 +143,7 @@ function showCart() {
     const input = document.createElement("input");
     input.type = "number";
     input.min = "0";
+    input.max = "99";
     input.step = "1";
     input.value = item.quantity;
     input.className = "quantity-input";

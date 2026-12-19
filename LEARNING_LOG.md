@@ -54,3 +54,12 @@
 - i <= length is an off-by-one bug: reads undefined, total becomes NaN
 - Find-the-largest pattern; tested with max in first and last position
 - Empty array: largest is undefined, needs a check
+
+## Day 17: Prompt runs on the Snack Shop cart, 99 limit
+- Stopped the mini projects; the Snack Shop is the main project
+- 5 prompt runs for the cart, tested against a locked test card; Run 1 failed (no typed box, no removal at 0)
+- Predicted first, then copied exact output; all predictions matched
+- Caught an AI claim that the code contradicted (-0 is rejected, but the code removes the item)
+- The real cart accepted 100 (Rs 6000); a prompt with the real files pasted added a 99 limit in 3 places (typed box, + button, Add to Cart); 5/5 limit tests and 6/6 locked card tests passed
+- Known bug, not fixed: typing a quantity and clicking Remove at once keeps the row (likely cause: the redraw after the change event)
+- Token = text the AI reads and writes; context = what the AI can see (paste the real files); hallucination = wrong information stated as true
