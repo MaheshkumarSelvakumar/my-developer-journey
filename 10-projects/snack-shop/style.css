@@ -42,3 +42,33 @@ main {
     width: 100%;
   }
 }
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.cart-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#cart-total {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.quantity-input {
+  width: 70px;
+  padding: 8px;
+}
+
+.error-message {
+  width: 100%;
+  margin: 0;
+  color: #b00020;
+}

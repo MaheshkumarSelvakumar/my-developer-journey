@@ -27,5 +27,127 @@ snacks.forEach(function (snack) {
   // Put the name and price in the card, then the card on the page
   card.appendChild(name);
   card.appendChild(price);
+  card.appendChild(createButton("Add to Cart", function () {
+    addToCart(snack);
+  }));
   snackList.appendChild(card);
 });
+
+// The cart starts empty. Each item looks like { snack: ..., quantity: 2 }
+let cart = [];
+
+const cartList = document.getElementById("cart-list");
+const cartTotal = document.getElementById("cart-total");
+
+function createButton(label, onClick) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.addEventListener("click", onClick);
+  return button;
+}
+
+function addToCart(snack) {
+  const item = cart.find(function (entry) {
+    return entry.snack.id === snack.id;
+  });
+
+  if (item) {
+    item.quantity = item.quantity + 1;
+  } else {
+    cart.push({ snack: snack, quantity: 1 });
+  }
+  showCart();
+}
+
+function changeQuantity(item, change) {
+  // Never go below 1. The Remove button deletes the item.
+  item.quantity = Math.max(1, item.quantity + change);
+  showCart();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function (entry) {
+    return entry.snack.id !== id;
+  });
+  showCart();
+}
+
+function updateQuantity(item, input, message) {
+  const text = input.value.trim();
+  const quantity = Number(text);
+
+  // Reject empty, negative and decimal values
+  if (text === "" || quantity < 0 || !Number.isInteger(quantity)) {
+    message.textContent = "Enter a whole number, 0 or more.";
+    input.value = item.quantity; // put back the last valid quantity
+    return; // stop here, so the cart and total don't change
+  }
+
+  if (quantity === 0) {
+    removeFromCart(item.snack.id);
+    return;
+  }
+
+  item.quantity = quantity;
+  showCart();
+}
+
+function showTotal() {
+  let total = 0;
+  cart.forEach(function (item) {
+    total = total + item.snack.price * item.quantity;
+  });
+  cartTotal.textContent = `Total: ₹${total}`;
+}
+
+function showCart() {
+  cartList.innerHTML = ""; // clear the old cart before redrawing
+
+  cart.forEach(function (item) {
+    const itemTotal = item.snack.price * item.quantity;
+
+    const row = document.createElement("div");
+    row.className = "cart-row";
+
+    const text = document.createElement("span");
+    text.textContent = `${item.snack.name} (₹${item.snack.price}) = ₹${itemTotal}`;
+
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0";
+    input.step = "1";
+    input.value = item.quantity;
+    input.className = "quantity-input";
+    input.setAttribute("aria-label", `Quantity of ${item.snack.name}`);
+
+    const message = document.createElement("p");
+    message.className = "error-message";
+    message.setAttribute("role", "alert");
+
+    // "change" runs when the customer presses Enter or leaves the box
+    input.addEventListener("change", function () {
+      updateQuantity(item, input, message);
+    });
+
+    row.appendChild(text);
+    row.appendChild(createButton("−", function () {
+      changeQuantity(item, -1);
+    }));
+    row.appendChild(input);
+    row.appendChild(createButton("+", function () {
+      changeQuantity(item, 1);
+    }));
+    row.appendChild(createButton("Remove", function () {
+      removeFromCart(item.snack.id);
+    }));
+    row.appendChild(message);
+    cartList.appendChild(row);
+  });
+
+  if (cart.length === 0) {
+    cartList.textContent = "Your cart is empty.";
+  }
+  showTotal();
+}
+
+showCart();
