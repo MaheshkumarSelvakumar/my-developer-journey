@@ -18,7 +18,7 @@
 - Day 14: travel expense tracker built with AI, reviewed and tested; main README added (quiz 4.5/5)
 - Day 15: closed-book retest, about 9/10 (box-model arithmetic missed; 6b not counted)
 - Day 16: LLM basics, prompt anatomy, prompt testing, how LLMs are built (quiz 4/5; Stage 4 gate not passed)
-- Day 17: Snack Shop cart prompt runs (5 versions), review of AI changes, 99 limit added and tested (5/5 limit tests, 6/6 locked card, commit c80e4d0 pushed; confirm whether it was before or after the change). Stage 4 gate passed with gaps (token and context answers were thin). Completed, not scored. One known bug open (Remove click after typing).
+- Day 17: Snack Shop cart prompt runs (5 versions), review of AI changes, 99 limit added and tested (5/5 limit tests, 6/6 locked card, c80e4d0 saved the working cart before the change; the 99 limit went in with db06e4b). Stage 4 gate passed with gaps (token and context answers were thin). Completed, not scored. One known bug open (Remove click after typing).
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
