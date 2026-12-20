@@ -65,3 +65,5 @@
 - Token = text the AI reads and writes; context = what the AI can see (paste the real files); hallucination = wrong information stated as true
 
 - Day 18: branch, fix by prompt, update in place vs rebuild. A5 lost click is a layout shift.
+
+## Day 19: Plan, Prompt, Review, Test, Pull Request. A plan needs exact messages, exact numbers and a start state for each test.
