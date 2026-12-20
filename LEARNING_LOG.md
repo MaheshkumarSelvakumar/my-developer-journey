@@ -63,3 +63,5 @@
 - The real cart accepted 100 (Rs 6000); a prompt with the real files pasted added a 99 limit in 3 places (typed box, + button, Add to Cart); 5/5 limit tests and 6/6 locked card tests passed
 - Known bug, not fixed: typing a quantity and clicking Remove at once keeps the row (likely cause: the redraw after the change event)
 - Token = text the AI reads and writes; context = what the AI can see (paste the real files); hallucination = wrong information stated as true
+
+- Day 18: branch, fix by prompt, update in place vs rebuild. A5 lost click is a layout shift.

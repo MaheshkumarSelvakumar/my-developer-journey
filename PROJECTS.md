@@ -22,3 +22,6 @@
 - Folder: 03-javascript/day-10/ (expenses.js)
 - Skills: functions, arrays, for loops, find-the-largest, AI-added feature
 - Lessons: off-by-one gives NaN; test with data in different positions; check empty arrays
+
+## Not tested (Day 18)
+- Known issues: A5 layout shift; 0-in-another-row click risk (not tested)
