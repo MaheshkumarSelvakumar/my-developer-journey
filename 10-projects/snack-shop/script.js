@@ -94,7 +94,7 @@ function removeFromCart(id) {
   showCart();
 }
 
-function updateQuantity(item, input, message) {
+function updateQuantity(item, input, message, rowText) {
   const text = input.value.trim();
   const quantity = Number(text);
 
@@ -116,7 +116,13 @@ function updateQuantity(item, input, message) {
   }
 
   item.quantity = quantity;
-  showCart();
+
+  // Update the existing row instead of calling showCart(), so the
+  // Remove, − and + buttons stay alive and the click can finish.
+  rowText.textContent = `${item.snack.name} (₹${item.snack.price}) = ₹${item.snack.price * item.quantity}`;
+  input.value = item.quantity;
+  message.textContent = "";
+  showTotal();
 }
 
 function showTotal() {
@@ -155,7 +161,7 @@ function showCart() {
 
     // "change" runs when the customer presses Enter or leaves the box
     input.addEventListener("change", function () {
-      updateQuantity(item, input, message);
+      updateQuantity(item, input, message, text);
     });
 
     row.appendChild(text);
