@@ -72,3 +72,38 @@ button {
   margin: 0;
   color: #b00020;
 }
+
+#box-snack-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+#box-budget {
+  width: 110px;
+  padding: 8px;
+}
+
+.box-row-text {
+  flex: 0 0 240px;
+  max-width: 100%;
+}
+
+#box-progress {
+  width: 100%;
+  max-width: 400px;
+  height: 20px;
+}
+
+#box-total,
+#box-remaining {
+  margin: 4px 0;
+  font-weight: bold;
+}
+
+#box-message {
+  min-height: 3em;
+  margin: 8px 0;
+  color: #b00020;
+}
