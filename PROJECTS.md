@@ -2,10 +2,12 @@
 
 ## Main project: Snack Shop
 - Folder: 10-projects/snack-shop/
-- Status: planned, not started
+- Status: in progress (cart with 99 limit done; snack box builder on branch snack-box, not merged)
 - What: online shop for one seller of homemade snacks, built stage by stage (see ROADMAP.md)
 - First version: snack list, cart, total, checkout form, "Order placed"
 - Payments: test mode or pretend only
+- Done: cart with 99 limit (db06e4b); Remove-after-typing fix (5940ae5); snack box builder with budget bar (213c26a, branch snack-box)
+- Known issues: A5 layout shift (a click on + can be lost when the row text grows); 0-in-another-row click risk (not tested)
 
 ## Week 1: My Developer Journey landing page
 - Folder: 02-html-css/week-1-project/ (commit 624f6a1)
@@ -22,8 +24,3 @@
 - Folder: 03-javascript/day-10/ (expenses.js)
 - Skills: functions, arrays, for loops, find-the-largest, AI-added feature
 - Lessons: off-by-one gives NaN; test with data in different positions; check empty arrays
-
-## Not tested (Day 18)
-- Known issues: A5 layout shift; 0-in-another-row click risk (not tested)
-
-## Snack Shop: snack box builder done on branch snack-box. Known issues: A5 layout shift; 0-in-another-row click risk 
