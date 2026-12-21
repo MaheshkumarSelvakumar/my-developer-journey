@@ -25,3 +25,5 @@
 
 ## Not tested (Day 18)
 - Known issues: A5 layout shift; 0-in-another-row click risk (not tested)
+
+## Snack Shop: snack box builder done on branch snack-box. Known issues: A5 layout shift; 0-in-another-row click risk 

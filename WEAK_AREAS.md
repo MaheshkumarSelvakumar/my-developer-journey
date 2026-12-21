@@ -14,7 +14,7 @@
 | Review before commit | Send files for review before committing | Followed on Days 6 and 7; keep doing it |
 | Validator habit | Run it before fixing and report the result | Followed on Day 7; re-run after every edit |
 | Answering every part of a question | Skipped confirmation questions three times in the project | Open (recurred 3x on Day 11) Day 12: skipped address bar in task 4; Day 13: omitted list and button observations, and the pasted files; Day 14: skipped P7 and P8; open | 
-| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); Day 13: observed block matched my prediction word for word (fetch-safe test); the retest with exact output passed; Day 14: first output relabelled, later raw; Day 16: rewrote an expected value after seeing the result (refund row); Day 17: predictions recorded first and exact output pasted, all matched; held on Day 18, with one miss: the first Git step had no prediction; Open |
+| Predictions vs observations | Reported predictions as observations until asked again | Open; top priority. Day 9 predict-then-run tasks test this; "it should match" on Day 11; Day 12: observed block copied from prediction (render order test); Day 13: observed block matched my prediction word for word (fetch-safe test); the retest with exact output passed; Day 14: first output relabelled, later raw; Day 16: rewrote an expected value after seeing the result (refund row); Day 17: predictions recorded first and exact output pasted, all matched; held on Day 18, with one miss: the first Git step had no prediction; Day 20 with one miss, the untracked-files prediction; Open |
 | Container vs item properties | Wrong element three times on Day 6; hedged ".intro flex item / block" in the project plan | Passed Day 15 |
 | Naming errors | Gave the fix but not the diagnosis | Open; improved on Day 7 revision |
 | Content typos | Capitalisation and proofreading ("mail axis" for "main axis") | Open |
@@ -48,3 +48,4 @@
 | Rules not on the test card | Day 17: the max of 99 was my rule but was not on the locked card, so the cart accepted 100 | Fixed Day 17; put every rule on the card and test the boundary |
 | Token and context answers | Day 17: gate answers were correct but thin (no limit on size, no paste-the-files rule) | Passed Day 18 |
 | Layout shift loses a click | Day 18: A5, clicking + after typing 99 lost the click because the subtotal text grew and moved the buttons | Open; fixed-width subtotal later |
+| Pasting a whole web page into a prompt || Open |
