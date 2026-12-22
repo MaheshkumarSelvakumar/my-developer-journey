@@ -47,5 +47,5 @@
 | Prompts with placeholders | Day 17: sent a prompt that still said "[Paste the file here]"; the AI only sees what is pasted | Open; reread the prompt for placeholders before sending |
 | Rules not on the test card | Day 17: the max of 99 was my rule but was not on the locked card, so the cart accepted 100 | Fixed Day 17; put every rule on the card and test the boundary |
 | Token and context answers | Day 17: gate answers were correct but thin (no limit on size, no paste-the-files rule) | Passed Day 18 |
-| Layout shift loses a click | Day 18: A5, clicking + after typing 99 lost the click because the subtotal text grew and moved the buttons | Open; fixed-width subtotal later |
+| Layout shift loses a click | Day 18: A5, clicking + after typing 99 lost the click because the subtotal text grew and moved the buttons; Day 21: also in the box builder (type 0, click another row). | Open; fixed-width subtotal later |
 | Pasting a whole web page into a prompt || Open |
