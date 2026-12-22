@@ -22,6 +22,7 @@
 - Day 18: Remove bug fixed on branch fix-remove-bug, merged (5940ae5). Acceptance 4/5, six-test card 6/6. Token/context re-check 2.75/3. Completed, not scored.
 - Day 19: vibe-coding workflow; snack box builder plan written and reviewed (10 tests). Understanding check 2/2. Completed, not scored.
 - Day 20: snack box builder built on branch snack-box from a reviewed prompt; 22 manual checks matched; committed 213c26a, pushed, not merged. Completed, not scored.
+- Day 21: PR #1 merged (126f838); prompt file committed (67e73a1); builder click-lost bug confirmed by hand; Stage 5 gate met with gaps. Completed, not scored.
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
