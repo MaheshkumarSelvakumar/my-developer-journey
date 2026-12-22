@@ -71,3 +71,5 @@
 ## Day 20: prompt review caught a pasted login token and a missing step; in-place row updates and a copy of the box contents.
 
 ## Day 21: a PR is a review before merge; fast-forward; git diff shows only unstaged changes.
+
+## Day 22: route = method + path; validate the text before `Number()`; 400 vs 404; `node_modules` stays out of GitHub.

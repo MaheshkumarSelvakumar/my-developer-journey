@@ -23,6 +23,7 @@
 - Day 19: vibe-coding workflow; snack box builder plan written and reviewed (10 tests). Understanding check 2/2. Completed, not scored.
 - Day 20: snack box builder built on branch snack-box from a reviewed prompt; 22 manual checks matched; committed 213c26a, pushed, not merged. Completed, not scored.
 - Day 21: PR #1 merged (126f838); prompt file committed (67e73a1); builder click-lost bug confirmed by hand; Stage 5 gate met with gaps. Completed, not scored.
+- Day 22: Express route with ID validation; 10/10 curl tests matched; 56c21ee. Completed, not scored.
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
@@ -37,4 +38,4 @@
 - Fix the Remove-after-typing bug in the Snack Shop cart with a prompt
 
 ## Next
-- Day 21: only when I say so
+- Day 23: only when I say so
