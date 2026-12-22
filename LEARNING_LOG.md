@@ -69,3 +69,5 @@
 ## Day 19: Plan, Prompt, Review, Test, Pull Request. A plan needs exact messages, exact numbers and a start state for each test.
 
 ## Day 20: prompt review caught a pasted login token and a missing step; in-place row updates and a copy of the box contents.
+
+## Day 21: a PR is a review before merge; fast-forward; git diff shows only unstaged changes.
