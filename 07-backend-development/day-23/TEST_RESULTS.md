@@ -1,0 +1,269 @@
+## Test 21 — Prediction before execution
+
+Expected status: `HTTP/1.1 201 Created`
+
+Expected body:
+```json
+{"id":2,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+Reason: `req.is("application/json")` accepts the charset parameter. Test 1 has already created an order with ID 1, so `orders.length + 1` will produce ID 2. The total remains 80 × 3 = 240.
+
+Confidence: [Likely]
+
+## Actual results
+
+### Session 1 — GET regression tests
+
+**GET Test 1**
+```text
+HTTP/1.1 200 OK
+[{"id":1,"name":"Murukku","price":60},{"id":2,"name":"Banana chips","price":80}]
+```
+
+**GET Test 2**
+```text
+HTTP/1.1 200 OK
+{"id":2,"name":"Banana chips","price":80}
+```
+
+**GET Test 3**
+```text
+HTTP/1.1 404 Not Found
+{"error":"Snack not found"}
+```
+
+**GET Test 4**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 5**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 6**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 7**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 8**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 9**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**GET Test 10**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+All 10 GET regression tests matched my predictions.
+
+### Session 1 — POST acceptance tests
+
+**Test 2 — Whitespace-only name**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Name is required"}
+```
+
+**Test 3 — String quantity**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Quantity must be 1 to 99"}
+```
+
+**Test 4 — Nonexistent snack**
+
+I accidentally skipped this test during Session 1. I executed it separately after Session 4 and recorded its actual output below.
+
+**Test 6 — String snack ID**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**Test 7 — Name exceeding 50 characters**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Name must be at most 50 characters"}
+```
+
+**Test 9 — Quantity zero**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Quantity must be 1 to 99"}
+```
+
+**Test 10 — Quantity 100**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Quantity must be 1 to 99"}
+```
+
+**Test 11 — Decimal snack ID**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**Test 12 — Snack ID zero**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**Test 13 — Unsafe snack ID**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Invalid snack ID"}
+```
+
+**Test 14 — Missing body and content type**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Order body is required"}
+```
+
+**Test 16 — Numeric name**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Name is required"}
+```
+
+**Test 17 — Decimal quantity**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Quantity must be 1 to 99"}
+```
+
+**Test 18 — Empty object**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Name is required"}
+```
+
+**Test 19 — Empty array**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Order body is required"}
+```
+
+**Test 20 — Incorrect content type**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Order body is required"}
+```
+
+**Test 1 — Valid order**
+```text
+HTTP/1.1 201 Created
+{"id":1,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+The returned ID is 1, confirming that none of the preceding 15 invalid requests in this session consumed an order ID.
+
+**Test 21 — Charset acceptance**
+```text
+HTTP/1.1 201 Created
+{"id":2,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+The server accepted `application/json; charset=utf-8`. The order received ID 2 and the total remained 240, matching my prediction.
+
+### Session 2 — Test 5: Sequential order IDs
+
+**First valid request**
+```text
+HTTP/1.1 201 Created
+{"id":1,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+**Invalid middle request**
+```text
+HTTP/1.1 400 Bad Request
+{"error":"Quantity must be 1 to 99"}
+```
+
+**Second valid request**
+```text
+HTTP/1.1 201 Created
+{"id":2,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+The second successful order received ID 2 instead of 3, confirming that the invalid middle request did not consume an ID.
+
+### Session 3 — Test 8: Customer-provided price, total and ID
+
+```text
+HTTP/1.1 201 Created
+{"id":1,"name":"Asha","snackId":1,"quantity":2,"total":120}
+```
+
+The server ignored the customer-provided ID, price and total. It trimmed the customer name and calculated the total using the server's snack price.
+
+### Session 4 — Test 15: Maximum boundaries
+
+```text
+HTTP/1.1 201 Created
+{"id":1,"name":"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx","snackId":1,"quantity":99,"total":5940}
+```
+
+The server accepted a name of exactly 50 characters and a quantity of 99. The total was 60 × 99 = 5940.
+
+### Additional session — Missed Test 4
+
+I restarted the server and executed the missing Test 4 separately.
+
+**Test 4 — Nonexistent snack ID 7**
+```text
+HTTP/1.1 404 Not Found
+{"error":"Snack not found"}
+```
+
+Without restarting, I sent a valid order to verify that Test 4 did not consume an order ID.
+
+**Additional valid request**
+```text
+HTTP/1.1 201 Created
+{"id":1,"name":"Asha","snackId":2,"quantity":3,"total":240}
+```
+
+Both results matched the predictions.
+
+## Final test summary
+
+- GET regression tests: 10/10 passed.
+- POST acceptance tests: 21/21 passed.
+- Total acceptance test cases: 31/31 passed.
+- Individual acceptance HTTP requests: 33/33 matched.
+- Additional order ID verification: passed.
+- Status or response body mismatches: 0.
+
+Confidence: [Certain] for the observed status codes and response bodies.
+
+Execution deviation: Test 4 was accidentally skipped during Session 1 and verified separately, followed by a valid request to confirm that no order ID was consumed.
+
+Known coverage gaps: Zero-length JSON bodies and Unicode name-length behaviour remain untested.
+
+All observed results matched my predictions. I have not committed or pushed the feature branch yet.
+
+Ready for the next checkpoint.
