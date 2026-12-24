@@ -298,7 +298,7 @@ Known coverage gap: Unicode name-length behaviour remains untested.
 
 Known issue: Malformed JSON error handling must be fixed on a separate branch before deployment.
 
-The feature branch has been committed and pushed (d41dc42). Documentation updates are pending commit.
+The feature implementation (d41dc42) and initial documentation update (cf08859) were committed and pushed. The reproduced sanitized response below was added for final PR review.
 
 ## Bug Hunt – Malformed JSON
 
@@ -318,3 +318,42 @@ The feature branch has been committed and pushed (d41dc42). Documentation update
 Status: Confirmed known issue.
 
 Resolution: Fix malformed JSON error handling on a separate branch before deployment.
+
+### Reproduced bug-hunt evidence — 24 Dec 2026
+
+Prediction before execution: HTTP 400, `text/html`, HTML body containing a SyntaxError and stack trace. [Likely]
+
+Command (PowerShell):
+```powershell
+$payload = Join-Path $env:TEMP "malformed.json"
+[System.IO.File]::WriteAllText($payload, '{"name":')
+$result = curl.exe -s -i -X POST http://localhost:3000/orders -H "Content-Type: application/json" --data-binary "@$payload"
+```
+
+Actual response (local project paths replaced with `<project>`; response headers, including the original Content-Length, preserved):
+```text
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Security-Policy: default-src 'none'
+X-Content-Type-Options: nosniff
+Content-Type: text/html; charset=utf-8
+Content-Length: 1239
+Date: Thu, 24 Dec 2026 12:35:51 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Unexpected end of JSON input<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (<project>\node_modules\body-parser\lib\types\json.js:93:21)<br> &nbsp; &nbsp;at <project>\node_modules\body-parser\lib\read.js:194:18<br> &nbsp; &nbsp;at AsyncResource.runInAsyncScope (node:async_hooks:228:14)<br> &nbsp; &nbsp;at invokeCallback (<project>\node_modules\raw-body\index.js:238:16)<br> &nbsp; &nbsp;at done (<project>\node_modules\raw-body\index.js:227:7)<br> &nbsp; &nbsp;at IncomingMessage.onEnd (<project>\node_modules\raw-body\index.js:287:7)<br> &nbsp; &nbsp;at IncomingMessage.emit (node:events:508:28)<br> &nbsp; &nbsp;at endReadableNT (node:internal/streams/readable:1729:12)<br> &nbsp; &nbsp;at process.processTicksAndRejections (node:internal/process/task_queues:90:21)</pre>
+</body>
+</html>
+```
+
+Result: Prediction matched. The malformed JSON bug was reproduced. [Certain]
+
+Privacy verification: The sanitized response was searched for the Windows username and absolute C-drive paths; the command returned no matches.
