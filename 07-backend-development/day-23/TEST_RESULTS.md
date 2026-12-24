@@ -249,6 +249,36 @@ HTTP/1.1 201 Created
 
 Both results matched the predictions.
 
+### Additional Test — Zero-length JSON body
+
+Prediction before execution:
+- Expected status: HTTP/1.1 400 Bad Request
+- Expected body: `{"error":"Order body is required"}`
+- Confidence: [Likely]
+
+Command:
+```powershell
+curl.exe -i -X POST http://localhost:3000/orders -H "Content-Type: application/json"
+```
+
+Actual output:
+```text
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-2b+rdkGFGF32NCbrPOdB3axvCRE"
+Date: Thu, 24 Dec 2026 12:13:56 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Order body is required"}
+```
+
+Result: PASS. Prediction matched.
+
+Confidence: [Certain]
+
 ## Final test summary
 
 - GET regression tests: 10/10 passed.
@@ -256,14 +286,35 @@ Both results matched the predictions.
 - Total acceptance test cases: 31/31 passed.
 - Individual acceptance HTTP requests: 33/33 matched.
 - Additional order ID verification: passed.
-- Status or response body mismatches: 0.
+- Additional zero-length JSON body test: passed.
+- Acceptance test status or response body mismatches: 0.
+- Bug hunt: confirmed malformed JSON returns an HTML error response instead of JSON.
 
 Confidence: [Certain] for the observed status codes and response bodies.
 
 Execution deviation: Test 4 was accidentally skipped during Session 1 and verified separately, followed by a valid request to confirm that no order ID was consumed.
 
-Known coverage gaps: Zero-length JSON bodies and Unicode name-length behaviour remain untested.
+Known coverage gap: Unicode name-length behaviour remains untested.
 
-All observed results matched my predictions. I have not committed or pushed the feature branch yet.
+Known issue: Malformed JSON error handling must be fixed on a separate branch before deployment.
 
-Ready for the next checkpoint.
+The feature branch has been committed and pushed (d41dc42). Documentation updates are pending commit.
+
+## Bug Hunt – Malformed JSON
+
+- Input: `{"name":`
+- Prediction: HTTP 400, `text/html`, HTML body.
+- Desired behaviour: HTTP 400 with a JSON error response (`{"error":...}`).
+- Actual: HTTP 400 Bad Request.
+- Content-Type: text/html; charset=utf-8.
+- Response: HTML error page containing a SyntaxError and stack trace.
+- Error: Unexpected end of JSON input.
+- The HTML response exposed local project paths in its stack trace.
+- The request was rejected before reaching the orders route.
+- No order was created.
+- The server remained operational.
+- A subsequent valid request returned HTTP 201 Created.
+
+Status: Confirmed known issue.
+
+Resolution: Fix malformed JSON error handling on a separate branch before deployment.
