@@ -73,3 +73,5 @@
 ## Day 21: a PR is a review before merge; fast-forward; git diff shows only unstaged changes.
 
 ## Day 22: route = method + path; validate the text before `Number()`; 400 vs 404; `node_modules` stays out of GitHub.
+
+## Day 23: validate in a fixed order; the server calculates totals; rejected requests don't use IDs; broken JSON gives an HTML error before the route runs; a search for absent text proves nothing unless the text should be there.

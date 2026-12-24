@@ -24,6 +24,7 @@
 - Day 20: snack box builder built on branch snack-box from a reviewed prompt; 22 manual checks matched; committed 213c26a, pushed, not merged. Completed, not scored.
 - Day 21: PR #1 merged (126f838); prompt file committed (67e73a1); builder click-lost bug confirmed by hand; Stage 5 gate met with gaps. Completed, not scored.
 - Day 22: Express route with ID validation; 10/10 curl tests matched; 56c21ee. Completed, not scored.
+- Day 23: POST /orders with validation, PR #2 merged (bf05ca4); 31/31 cases and 33 requests matched; malformed-JSON bug confirmed, open. Completed, not scored.
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200

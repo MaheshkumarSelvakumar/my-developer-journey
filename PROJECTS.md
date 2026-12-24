@@ -10,6 +10,7 @@
 - Day 21: PR #1 merged into main (126f838).
 - Known issues: A5 layout shift (a click on + can be lost when the row text grows); 0-in-another-row click risk (not tested)
 - Day 21: Click-lost bug confirmed manually in the snack box builder when typing 0 and immediately clicking another row.
+- Snack Shop API (07-backend-development/day-22, day-23): GET routes and POST /orders; known issue: malformed JSON returns an HTML error page.
 
 ## Week 1: My Developer Journey landing page
 - Folder: 02-html-css/week-1-project/ (commit 624f6a1)
