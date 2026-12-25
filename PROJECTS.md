@@ -2,13 +2,13 @@
 
 ## Main project: Snack Shop
 - Folder: 10-projects/snack-shop/
-- Status: in progress (cart with 99 limit done; snack box builder on branch snack-box, not merged)
+- Status: in progress (cart with 99 limit done; snack box builder merged into main through PR #1, 126f838)
 - What: online shop for one seller of homemade snacks, built stage by stage (see ROADMAP.md)
 - First version: snack list, cart, total, checkout form, "Order placed"
 - Payments: test mode or pretend only
-- Done: cart with 99 limit (db06e4b); Remove-after-typing fix (5940ae5); snack box builder with budget bar (213c26a, branch snack-box)
+- Done: cart with 99 limit (db06e4b); Remove-after-typing fix (5940ae5); snack box builder with budget bar (213c26a, merged through PR #1, 126f838)
 - Day 21: PR #1 merged into main (126f838).
-- Known issues: A5 layout shift (a click on + can be lost when the row text grows); 0-in-another-row click risk (not tested)
+- Known issues: A5 layout shift (a click on + can be lost when the row text grows); click-lost bug when typing 0 and immediately clicking another row (confirmed on Day 21).
 - Day 21: Click-lost bug confirmed manually in the snack box builder when typing 0 and immediately clicking another row.
 - Snack Shop API (07-backend-development/day-22, day-23): GET routes and POST /orders; known issue: malformed JSON returns an HTML error page.
 

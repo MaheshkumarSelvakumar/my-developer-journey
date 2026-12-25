@@ -34,9 +34,10 @@
 - Week 1 project: landing page committed (624f6a1)
 - Divide by zero: JavaScript gives Infinity, not an error; validate inputs and throw
 - NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
+- Remove-after-typing bug: fixed on branch fix-remove-bug and merged (5940ae5).
 
 ## Open items
-- Fix the Remove-after-typing bug in the Snack Shop cart with a prompt
+- Fix malformed JSON returning an HTML error page instead of a JSON response in the Snack Shop API.
 
 ## Next
-- Day 23: only when I say so
+- Day 24: Express error-handling middleware, malformed JSON bug fix and automated API testing.
