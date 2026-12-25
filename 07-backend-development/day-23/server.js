@@ -88,4 +88,12 @@ app.post("/orders", (req, res) => {
   res.status(201).json(order);
 });
 
+app.use((err, req, res, next) => {
+  if (err.type === "entity.parse.failed") {
+    return res.status(400).json({ error: "Invalid JSON" });
+  }
+  next(err);
+});
+
+
 app.listen(3000);
