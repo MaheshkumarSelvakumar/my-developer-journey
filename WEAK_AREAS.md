@@ -50,3 +50,6 @@
 | Layout shift loses a click | Day 18: A5, clicking + after typing 99 lost the click because the subtotal text grew and moved the buttons; Day 21: also in the box builder (type 0, click another row). | Open; fixed-width subtotal later |
 | Pasting a whole web page into a prompt || Open |
 | Searches that prove nothing | Day 23: a privacy check returned 0 matches on a file that held no stack trace | Open; also search for expected content |
+| Pushing before approval | Day 24: pushed the fix branch when told not yet | Open |
+| Counting unpredicted results as matched | Day 24: marked add, commit and push as matched with only git status predicted; curl predictions not pasted before results | Open |
+| Gate done with help | Day 24: Stage 6 curl commands and predictions prepared with ChatGPT | Open; retake curl unaided |

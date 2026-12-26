@@ -75,3 +75,11 @@
 ## Day 22: route = method + path; validate the text before `Number()`; 400 vs 404; `node_modules` stays out of GitHub.
 
 ## Day 23: validate in a fixed order; the server calculates totals; rejected requests don't use IDs; broken JSON gives an HTML error before the route runs; a search for absent text proves nothing unless the text should be there.
+
+## Day 24: error handler, 4th route, automated tests
+- Error handler has four inputs (err, req, res, next) and sits below the routes; entity.parse.failed gives 400 Invalid JSON, other errors go to next(err)
+- node:test starts and stops the server, so in-memory orders reset on each run
+- Proved a test can fail: expected total 241 gave 4 pass, 1 fail
+- RED then GREEN for GET /orders/:id: 11 of 16 failed without the route, then 16/16 twice
+- Convert the ID text to a number before comparing with ===
+- 400 is the client's request; 500 is a bug in the server

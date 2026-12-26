@@ -25,6 +25,7 @@
 - Day 21: PR #1 merged (126f838); prompt file committed (67e73a1); builder click-lost bug confirmed by hand; Stage 5 gate met with gaps. Completed, not scored.
 - Day 22: Express route with ID validation; 10/10 curl tests matched; 56c21ee. Completed, not scored.
 - Day 23: POST /orders with validation, PR #2 merged (bf05ca4); 31/31 cases and 33 requests matched; malformed-JSON bug confirmed, open. Completed, not scored.
+- Day 24: malformed JSON fix (PR #3, merge 89ef703); GET /orders/:id (PR #4, merge 698e064); automated tests 16/16. Stage 6 gate not yet passed independently. Completed, not scored.
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
@@ -34,10 +35,16 @@
 - Week 1 project: landing page committed (624f6a1)
 - Divide by zero: JavaScript gives Infinity, not an error; validate inputs and throw
 - NaN: undefined plus a number gives NaN, no error (off-by-one loop bug)
-- Remove-after-typing bug: fixed on branch fix-remove-bug and merged (5940ae5).
+- Remove-after-typing bug in the Snack Shop cart: fixed (5940ae5)
+- Malformed JSON returned an HTML error page: fixed Day 24, now 400 {"error":"Invalid JSON"}
 
 ## Open items
-- Fix malformed JSON returning an HTML error page instead of a JSON response in the Snack Shop API.
+- Stage 6 gate retake: curl checks unaided; confirm the status-code answers were unaided
+- Other body errors (for example an oversized request) may still return HTML
+- Order IDs can be guessed; fix in Stage 9 before any public use
+- Unicode name length untested
+- Snack Shop A5 layout shift
+- Box builder: click lost after typing 0 and clicking another row
 
 ## Next
-- Day 24: Express error-handling middleware, malformed JSON bug fix and automated API testing.
+- Day 25: only when I say so
