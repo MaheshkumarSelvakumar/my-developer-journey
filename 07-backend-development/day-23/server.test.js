@@ -175,6 +175,22 @@ async function checkOrder(requestBody, expectedStatus, expectedBody) {
   assert.deepEqual(await response.json(), expectedBody);
 }
 
+// Request one order and check the status, header and complete body.
+async function checkGetOrder(idText, expectedStatus, expectedBody) {
+  assert.equal(serverFailure, undefined, serverErrorOutput);
+
+  const response = await fetch(`${BASE_URL}/orders/${idText}`, {
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  });
+
+  assert.equal(response.status, expectedStatus);
+  assert.equal(
+    response.headers.get("content-type"),
+    "application/json; charset=utf-8",
+  );
+  assert.deepEqual(await response.json(), expectedBody);
+}
+
 describe("POST /orders", () => {
   const brokenJson = '{"name":"Asha","snackId":2,"quantity":}';
 
@@ -200,6 +216,10 @@ describe("POST /orders", () => {
   after(stopServer);
 
   // Tests in this group run one at a time, in the order written.
+  it("GET /orders/1 returns 404 before any order exists", async () => {
+    await checkGetOrder("1", 404, { error: "Order not found" });
+  });
+
   it("Test 1: rejects broken JSON", async () => {
     await checkOrder(brokenJson, 400, { error: "Invalid JSON" });
   });
@@ -233,5 +253,57 @@ describe("POST /orders", () => {
       quantity: 2,
       total: 120,
     });
+  });
+
+  it("GET /orders/1 returns order 1", async () => {
+    await checkGetOrder("1", 200, {
+      id: 1,
+      name: "Asha",
+      snackId: 2,
+      quantity: 3,
+      total: 240,
+    });
+  });
+
+  it("GET /orders/2 returns order 2", async () => {
+    await checkGetOrder("2", 200, {
+      id: 2,
+      name: "Mahesh",
+      snackId: 1,
+      quantity: 2,
+      total: 120,
+    });
+  });
+
+  it("GET /orders/abc returns 400", async () => {
+    await checkGetOrder("abc", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/99 returns 404", async () => {
+    await checkGetOrder("99", 404, { error: "Order not found" });
+  });
+
+  it("GET /orders/0 returns 400", async () => {
+    await checkGetOrder("0", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/-1 returns 400", async () => {
+    await checkGetOrder("-1", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/2.5 returns 400", async () => {
+    await checkGetOrder("2.5", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/01 returns 400", async () => {
+    await checkGetOrder("01", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/1e0 returns 400", async () => {
+    await checkGetOrder("1e0", 400, { error: "Invalid order ID" });
+  });
+
+  it("GET /orders/9007199254740992 returns 400", async () => {
+    await checkGetOrder("9007199254740992", 400, { error: "Invalid order ID" });
   });
 });

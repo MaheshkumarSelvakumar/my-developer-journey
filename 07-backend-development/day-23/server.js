@@ -88,6 +88,28 @@ app.post("/orders", (req, res) => {
   res.status(201).json(order);
 });
 
+app.get("/orders/:id", (req, res) => {
+  const idText = req.params.id;
+
+  // Check the text: first digit 1-9, then any number of digits
+  if (!/^[1-9]\d*$/.test(idText)) {
+    return res.status(400).json({ error: "Invalid order ID" });
+  }
+
+  const id = Number(idText);
+
+  // Check that the number is small enough to be exact
+  if (!Number.isSafeInteger(id)) {
+    return res.status(400).json({ error: "Invalid order ID" });
+  }
+
+  const order = orders.find((o) => o.id === id);
+  if (!order) {
+    return res.status(404).json({ error: "Order not found" });
+  }
+  res.json(order);
+});
+
 app.use((err, req, res, next) => {
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({ error: "Invalid JSON" });
