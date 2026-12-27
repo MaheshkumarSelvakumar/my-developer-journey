@@ -306,4 +306,79 @@ describe("POST /orders", () => {
   it("GET /orders/9007199254740992 returns 400", async () => {
     await checkGetOrder("9007199254740992", 400, { error: "Invalid order ID" });
   });
+
+  describe("GET /snacks routes", () => {
+    // Request a snack route and check the status, header and complete body.
+    async function checkGetSnack(route, expectedStatus, expectedBody) {
+      assert.equal(serverFailure, undefined, serverErrorOutput);
+
+      const response = await fetch(`${BASE_URL}${route}`, {
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      });
+
+      assert.equal(response.status, expectedStatus);
+      assert.equal(
+        response.headers.get("content-type"),
+        "application/json; charset=utf-8",
+      );
+      assert.deepEqual(await response.json(), expectedBody);
+    }
+
+    it("GET /snacks returns all snacks", async () => {
+      await checkGetSnack("/snacks", 200, [
+        { id: 1, name: "Murukku", price: 60 },
+        { id: 2, name: "Banana chips", price: 80 },
+      ]);
+    });
+
+    it("GET /snacks/1 returns Murukku", async () => {
+      await checkGetSnack("/snacks/1", 200, {
+        id: 1,
+        name: "Murukku",
+        price: 60,
+      });
+    });
+
+    it("GET /snacks/2 returns Banana chips", async () => {
+      await checkGetSnack("/snacks/2", 200, {
+        id: 2,
+        name: "Banana chips",
+        price: 80,
+      });
+    });
+
+    it("GET /snacks/99 returns 404", async () => {
+      await checkGetSnack("/snacks/99", 404, { error: "Snack not found" });
+    });
+
+    it("GET /snacks/abc returns 400", async () => {
+      await checkGetSnack("/snacks/abc", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/0 returns 400", async () => {
+      await checkGetSnack("/snacks/0", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/-1 returns 400", async () => {
+      await checkGetSnack("/snacks/-1", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/2.5 returns 400", async () => {
+      await checkGetSnack("/snacks/2.5", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/01 returns 400", async () => {
+      await checkGetSnack("/snacks/01", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/1e0 returns 400", async () => {
+      await checkGetSnack("/snacks/1e0", 400, { error: "Invalid snack ID" });
+    });
+
+    it("GET /snacks/9007199254740992 returns 400", async () => {
+      await checkGetSnack("/snacks/9007199254740992", 400, {
+        error: "Invalid snack ID",
+      });
+    });
+  });
 });
