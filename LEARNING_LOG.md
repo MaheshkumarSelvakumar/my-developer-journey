@@ -83,3 +83,8 @@
 - RED then GREEN for GET /orders/:id: 11 of 16 failed without the route, then 16/16 twice
 - Convert the ID text to a number before comparing with ===
 - 400 is the client's request; 500 is a bug in the server
+
+## Day 25: Stage 6 gate and snack tests
+- Passing tests only cover what they check; the snack routes had none
+- Nested describe reuses the outer server
+- Negative control: price 61 gave 26 pass, 1 fail; restored 27/27

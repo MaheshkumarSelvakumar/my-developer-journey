@@ -52,4 +52,5 @@
 | Searches that prove nothing | Day 23: a privacy check returned 0 matches on a file that held no stack trace | Open; also search for expected content |
 | Pushing before approval | Day 24: pushed the fix branch when told not yet | Open |
 | Counting unpredicted results as matched | Day 24: marked add, commit and push as matched with only git status predicted; curl predictions not pasted before results | Open |
-| Gate done with help | Day 24: Stage 6 curl commands and predictions prepared with ChatGPT | Open; retake curl unaided |
+| Gate done with help | Day 24: Stage 6 curl commands and predictions prepared with ChatGPT | Resolved Day 25 (self-reported) |
+| Predictions sent with results | Day 25: commit, push and merge predictions arrived with the output | Open; send prediction first |
