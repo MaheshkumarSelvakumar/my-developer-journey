@@ -26,7 +26,8 @@
 - Day 22: Express route with ID validation; 10/10 curl tests matched; 56c21ee. Completed, not scored.
 - Day 23: POST /orders with validation, PR #2 merged (bf05ca4); 31/31 cases and 33 requests matched; malformed-JSON bug confirmed, open. Completed, not scored.
 - Day 24: malformed JSON fix (PR #3, merge 89ef703); GET /orders/:id (PR #4, merge 698e064); automated tests 16/16. Stage 6 gate not yet passed independently. Completed, not scored.
-- Day 25: Stage 6 gate passed (9/9 curl, 16/16 tests; studied beforehand, Step 1 written by me from memory, self-reported). Added 11 snack route tests, PR #5 merged (ea446dd), 27/27 on main. Completed, not scored.
+- Day 25: Stage 6 gate passed (9/9 curl, 16/16 tests; studied beforehand, Step 1 written by me from memory, self-reported; curl preparation AI-assisted). Added 11 snack route tests, PR #5 merged (ea446dd), 27/27 on main. Completed, not scored.
+- Day 26: PostgreSQL 18.7 installed; snack_shop database and snacks table created (08-databases-and-apis/day-26/schema.sql); 9 counted predictions matched; quiz 4/4 closed-book (self-reported); table prompt prepared with AI assistance. Stage 7 gate not passed. Completed, not scored.
 
 ## Resolved puzzles
 - Browser caching: a normal refresh can give 304; a hard reload gives 200
@@ -47,4 +48,4 @@
 - Box builder: click lost after typing 0 and clicking another row
 
 ## Next
-- Day 26: Stage 7, SQL and PostgreSQL; only when I say so
+- Day 27: Stage 7 continues; only when I say so

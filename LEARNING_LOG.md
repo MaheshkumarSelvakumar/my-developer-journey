@@ -88,3 +88,10 @@
 - Passing tests only cover what they check; the snack routes had none
 - Nested describe reuses the outer server
 - Negative control: price 61 gave 26 pass, 1 fail; restored 27/27
+
+## Day 26: PostgreSQL and SQL
+- Database holds tables; a table has columns and rows; primary key is a unique ID
+- psql was not on PATH; used its full path
+- PRIMARY KEY, NOT NULL and CHECK reject bad rows even if the API fails
+- SELECT, FROM, WHERE, ORDER BY
+- INTEGER rounds before the check: 0.4 became 0 and was rejected
